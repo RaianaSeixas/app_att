@@ -1,0 +1,1 @@
+endpoint /predict deve apenas gerar predições para os dados enviados, sem comparar com o y_test

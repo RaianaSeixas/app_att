@@ -1,0 +1,45 @@
+app/
+├── api/
+│   ├── main.py                 # Ponto de entrada da API FastAPI, registra os routers e inicia a aplicação.
+│   └── routes/
+│       ├── health.py           # Endpoint de verificação de saúde da API (health check).
+│       ├── predict.py          # Endpoint para receber dados via JSON, realizar predição e retornar resultados.
+│       ├── retrain.py          # Endpoint para disparar o retreinamento do modelo.
+│       └── crud.py             # Endpoints CRUD para manipulação de previsões, métricas e histórico de modelos.
+├── config/
+│   └── config.py               # Configurações gerais do sistema (AWS, banco de dados, paths de modelos, etc.).
+├── database/
+│   ├── connection.py           # Criação da conexão com o banco de dados e funções utilitárias de inserção de dados.
+│   └── metrics_repo.py         # Funções específicas para salvar e consultar métricas no banco.
+├── metrics/
+│   └── calculator.py           # Funções para cálculo de métricas de avaliação de modelo (acurácia, precisão, recall, F1).
+├── models/
+│   ├── model.pkl               # Modelo treinado salvo em disco.
+│   └── encoders.pkl            # Encoders usados para variáveis categóricas.
+└── training/
+    ├── train_model.py          # Script para treinamento inicial do modelo, tratamento de dados e salvamento.
+    └── retrain.py              # Script para retreinamento do modelo quando necessário.
+
+
+----------------
+
+Desenhar um sistema end-to-end que possa fazer as seguintes operações:
+  * possuir configurações gerais como informações da aws, banco de dados que vai fazer a conexão e etc;
+  * Receber um json com alguns dados e realizar uma predição;
+  * Salvar as predições num banco de dados junto com as features;
+  * cada predição feita deve possuir um id único;
+  * calcular métricas para cada predição feita;
+  * retreinar o modelo;
+  * modificar o tipo de modelo (ex: sair de modelos do scikit-learn para modelos do TensorFlow por exemplo);
+  * realizar consultas (CRUD):
+    * previsões;
+    * métricas;
+    * modelo aplicado;
+    * retreinamentos;
+    * deletar registros da tabela;
+
+
+----
+poetry env use /c/Users/rrseixas/AppData/Local/Programs/Python/Python311/python.exe
+poetry env activate
+poetry run uvicorn api.main:app --reload
